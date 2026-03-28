@@ -1,0 +1,465 @@
+:root {
+  color-scheme: light;
+  --page-bg: #e4e7ec;
+  --shell-bg: #ffffff;
+  --card-border: #d8dce2;
+  --heading: #233f5f;
+  --body: #22313f;
+  --button-green: #44b04e;
+  --button-green-hover: #3aa145;
+  --button-green-muted: #9ad39f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page-bg);
+  color: var(--body);
+}
+
+.journal-page {
+  min-height: 100vh;
+  padding: 2.5rem 1rem;
+}
+
+.journal-shell {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  background: var(--shell-bg);
+  border-radius: 10px;
+  padding: 2.75rem 2.25rem 2rem;
+  box-shadow: 0 1px 2px rgb(10 20 30 / 8%);
+}
+
+.journal-title {
+  margin: 0 0 2rem;
+  text-align: center;
+  color: var(--heading);
+  font-size: clamp(2.5rem, 3vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.journal-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.jump-date-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.journal-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: var(--button-green);
+  color: #fff;
+  text-decoration: none;
+  font-size: 2rem;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  line-height: 1;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: background-color 120ms ease-in-out;
+}
+
+.journal-button:hover {
+  background: var(--button-green-hover);
+}
+
+.journal-button:focus-visible {
+  outline: 3px solid rgb(38 132 255 / 45%);
+  outline-offset: 2px;
+}
+
+.journal-button--inactive,
+.journal-button--inactive:hover {
+  background: var(--button-green-muted);
+  cursor: default;
+}
+
+.journal-button--compact {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  padding: 0.6rem 0.75rem;
+}
+
+.journal-date-input {
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--body);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1;
+  padding: 0.65rem 0.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.journal-search {
+  width: min(380px, 100%);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  line-height: 1;
+  padding: 0.7rem 0.6rem;
+}
+
+.search-results {
+  margin: -0.2rem 0 1rem;
+}
+
+.search-results-summary {
+  margin: 0 0 0.5rem;
+  color: #32465c;
+  font-size: 1rem;
+}
+
+.search-results-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.search-result-item {
+  margin: 0;
+}
+
+.search-result-link {
+  display: block;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  padding: 0.6rem 0.7rem;
+}
+
+.search-result-link:hover {
+  border-color: #9fb7d3;
+}
+
+.search-result-link:focus-visible {
+  outline: 3px solid rgb(38 132 255 / 35%);
+  outline-offset: 2px;
+}
+
+.search-result-date {
+  display: block;
+  color: var(--heading);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.search-result-snippet {
+  display: block;
+  color: #2b3948;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.journal-day-card {
+  margin-top: 0.3rem;
+}
+
+.journal-date-heading {
+  margin: 0 0 1rem;
+  color: var(--heading);
+  font-size: clamp(2rem, 2.4vw, 2.7rem);
+}
+
+.journal-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.4rem;
+}
+
+.journal-image-item {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  font-size: 0;
+  line-height: 0;
+}
+
+.journal-image-delete-form {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  display: inline-block;
+  margin: 0;
+  width: 0;
+  height: 0;
+}
+
+.journal-image-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.journal-image-thumbnail {
+  display: block;
+  max-width: 300px;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  image-orientation: from-image;
+  border-radius: 6px;
+  border: 1px solid #d7d7d7;
+  box-shadow: 0 1px 4px rgb(20 20 20 / 12%);
+}
+
+.journal-image-delete-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1px solid rgb(255 255 255 / 76%);
+  border-radius: 999px;
+  background: rgb(169 28 28 / 90%);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease-in;
+}
+
+.journal-image-item:hover .journal-image-delete-button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.add-picture-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.6rem;
+}
+
+.add-picture-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+.journal-file-input {
+  max-width: 100%;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--body);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.2;
+  padding: 0.5rem;
+}
+
+.upload-feedback {
+  margin: -0.8rem 0 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.upload-feedback--success {
+  color: #176e1d;
+}
+
+.upload-feedback--error {
+  color: #9f1e1e;
+}
+
+.login-shell {
+  width: min(520px, 100%);
+}
+
+.login-form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.login-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.login-input {
+  width: 100%;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--body);
+  font-size: 1rem;
+  line-height: 1.2;
+  padding: 0.65rem 0.7rem;
+}
+
+.login-error {
+  margin: 0.15rem 0 0;
+  color: #9f1e1e;
+  font-size: 0.95rem;
+}
+
+.login-submit {
+  margin-top: 0.35rem;
+}
+
+.entry-card {
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background: #fff;
+  padding: 1rem;
+}
+
+.entry-body {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  line-height: 1.5;
+}
+
+.entry-markdown p,
+.entry-markdown ul {
+  margin: 0 0 0.75rem;
+}
+
+.entry-markdown p:last-child,
+.entry-markdown ul:last-child {
+  margin-bottom: 0;
+}
+
+.entry-markdown ul {
+  padding-left: 1.5rem;
+}
+
+.entry-markdown li {
+  margin-bottom: 0.35rem;
+}
+
+.entry-highlight {
+  background: #ffe9a9;
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 0.08em;
+}
+
+.entry-empty {
+  margin: 0;
+  color: #4f5f6f;
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+}
+
+.entry-footer {
+  margin-top: 0.9rem;
+}
+
+.entry-edit-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.entry-editor {
+  width: 100%;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  line-height: 1.4;
+  padding: 0.75rem;
+  resize: vertical;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@media (max-width: 860px) {
+  .journal-shell {
+    padding: 1.25rem 1rem;
+  }
+
+  .journal-title {
+    margin-bottom: 1rem;
+  }
+
+  .journal-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .journal-button {
+    font-size: clamp(1rem, 4vw, 1.25rem);
+  }
+
+  .journal-search {
+    width: 100%;
+    font-size: clamp(1rem, 4vw, 1.25rem);
+  }
+
+  .jump-date-form {
+    width: 100%;
+  }
+
+  .journal-date-input {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(1rem, 4vw, 1.25rem);
+  }
+
+  .journal-date-heading {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+
+  .entry-body,
+  .entry-empty,
+  .entry-editor {
+    font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+  }
+}

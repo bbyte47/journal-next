@@ -1,0 +1,49 @@
+# -----------------------------
+# Dependencies / Build
+# -----------------------------
+node_modules
+.next
+dist
+build
+.cache
+coverage
+
+# -----------------------------
+# Environment / Secrets
+# -----------------------------
+.env
+.env.local
+.env.*.local
+
+# -----------------------------
+# Database (SQLite)
+# -----------------------------
+data/*
+!data/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# -----------------------------
+# Uploads (runtime content)
+# -----------------------------
+public/uploads/*
+!public/uploads/journal_images/
+public/uploads/journal_images/*
+!public/uploads/journal_images/.gitkeep
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+
+# -----------------------------
+# OS / Editor
+# -----------------------------
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
